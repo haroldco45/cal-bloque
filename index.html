@@ -3,65 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Bloques por m²</title>
+    <title>Calculadora de Bloques | Vibras Positivas</title>
     <style>
-        :root { --primary: #e67e22; --dark: #2c3e50; }
-        body { font-family: sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
-        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; width: 100%; }
-        h2 { color: var(--primary); text-align: center; margin-top: 0; }
-        .input-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--dark); }
-        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px; }
-        button:hover { background: #d35400; }
-        #result { margin-top: 20px; padding: 15px; border-radius: 6px; background: #e8f6f3; display: none; text-align: center; }
-        .footer { font-size: 12px; text-align: center; color: #7f8c8d; margin-top: 20px; }
+        :root { 
+            --primary: #e67e22; 
+            --dark: #2c3e50; 
+            --accent: #27ae60;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #fdfefe; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            padding: 20px; 
+            margin: 0;
+            min-height: 100vh;
+        }
+        .card { 
+            background: white; 
+            padding: 2rem; 
+            border-radius: 15px; 
+            border-top: 5px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            max-width: 400px; 
+            width: 100%; 
+            margin-bottom: 20px;
+        }
+        h2 { color: var(--dark); text-align: center; margin-top: 0; font-size: 1.5rem; }
+        .brand-header { text-align: center; color: var(--primary); font-weight: bold; margin-bottom: 15px; letter-spacing: 1px; }
+        
+        .input-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; font-size: 0.9em; font-weight: 600; color: #555; }
+        input { 
+            width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 8px; 
+            box-sizing: border-box; transition: border 0.3s; font-size: 1rem;
+        }
+        input:focus { border-color: var(--primary); outline: none; }
+        
+        button { 
+            width: 100%; padding: 14px; background: var(--primary); color: white; 
+            border: none; border-radius: 8px; cursor: pointer; font-size: 16px; 
+            font-weight: bold; margin-top: 15px; transition: transform 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+        
+        #result { 
+            margin-top: 20px; padding: 20px; border-radius: 10px; 
+            background: #f8f9f9; border: 1px dashed var(--primary);
+            display: none; text-align: center; 
+        }
+        
+        .copyright-section {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        .vibras-logo {
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+            margin-top: 5px;
+            font-size: 1rem;
+        }
     </style>
 </head>
 <body>
 
 <div class="card">
-    <h2>Calculadora de Bloques</h2>
+    <div class="brand-header">VIBRAS POSITIVAS</div>
+    <h2>Calculadora de Obra</h2>
     
     <div class="input-group">
-        <label>Longitud del Bloque (cm) - b1</label>
+        <label>Longitud del Bloque (cm)</label>
         <input type="number" id="b1" placeholder="Ej: 19" step="0.1">
     </div>
     
     <div class="input-group">
-        <label>Altura del Bloque (cm) - b2</label>
+        <label>Altura del Bloque (cm)</label>
         <input type="number" id="b2" placeholder="Ej: 19" step="0.1">
     </div>
     
     <div class="input-group">
-        <label>Junta Horizontal (cm) - eh</label>
+        <label>Junta Horizontal (cm)</label>
         <input type="number" id="eh" value="1" step="0.1">
     </div>
     
     <div class="input-group">
-        <label>Junta Vertical (cm) - ev</label>
+        <label>Junta Vertical (cm)</label>
         <input type="number" id="ev" value="1" step="0.1">
     </div>
 
     <div class="input-group">
-        <label>% de Pérdida (SINAPI: 12%)</label>
+        <label>% Desperdicio (SINAPI: 12%)</label>
         <input type="number" id="loss" value="12">
     </div>
 
-    <button onclick="calcular()">CALCULAR UNIDADES/M²</button>
+    <button onclick="calcular()">CALCULAR CANTIDADES</button>
 
     <div id="result">
-        <div style="font-size: 0.9em;">Resultado:</div>
-        <div id="total" style="font-size: 1.8em; font-weight: bold; color: #27ae60;">0</div>
-        <div style="font-size: 0.8em; color: #7f8c8d;">bloques por m² (incluye pérdida)</div>
+        <div style="font-size: 1rem; color: #555;">Necesitas aproximadamente:</div>
+        <div id="total" style="font-size: 2.5rem; font-weight: bold; color: var(--accent);">0</div>
+        <div style="font-size: 0.9rem; color: #7f8c8d;">Unidades por m²</div>
     </div>
+</div>
 
-    <div class="footer">Fórmula basada en estándares de ingeniería civil.</div>
+<div class="copyright-section">
+    © 2026 Todos los derechos reservados.<br>
+    Desarrollado por: 
+    <span class="vibras-logo">✨ VIBRAS POSITIVAS ✨</span>
 </div>
 
 <script>
     function calcular() {
-        // Obtener valores y convertir a metros
         const b1 = parseFloat(document.getElementById('b1').value) / 100;
         const b2 = parseFloat(document.getElementById('b2').value) / 100;
         const eh = parseFloat(document.getElementById('eh').value) / 100;
@@ -69,14 +124,13 @@
         const loss = parseFloat(document.getElementById('loss').value) / 100;
 
         if (b1 > 0 && b2 > 0) {
-            // Aplicar fórmula: n = 1 / ((b1+eh)*(b2+ev))
             const n_base = 1 / ((b1 + eh) * (b2 + ev));
             const n_total = n_base * (1 + loss);
 
-            document.getElementById('total').innerText = n_total.toFixed(2);
+            document.getElementById('total').innerText = Math.ceil(n_total);
             document.getElementById('result').style.display = 'block';
         } else {
-            alert("Por favor, ingresa las dimensiones del bloque.");
+            alert("Por favor, ingresa las medidas de los bloques.");
         }
     }
 </script>
